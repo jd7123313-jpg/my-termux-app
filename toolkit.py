@@ -52,7 +52,11 @@ def main() -> None:
         print("4. Ubuntu 리눅스 가상환경(proot-distro) 안내")
         print("0. 종료")
 
-        choice = input("\n선택 > ").strip()
+        try:
+            choice = input("\n선택 > ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\n종료합니다.")
+            break
         if choice == "1":
             show_device_info()
         elif choice == "2":
