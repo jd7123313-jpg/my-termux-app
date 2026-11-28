@@ -1,28 +1,32 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -e
 
-echo "=========================================="
-echo " Termux 가상환경(venv) 및 툴킷 자동 설치"
-echo "=========================================="
+# ==============================================================================
+# 다운로드할 본인의 Python 파일 주소 (GitHub Raw URL)
+# 본인의 다른 .py 파일 주소로 바꾸려면 아래 URL만 수정하세요.
+# ==============================================================================
+PYTHON_FILE_URL="https://raw.githubusercontent.com/jd7123313-jpg/my-termux-app/main/my_script.py"
+TARGET_FILE="my_script.py"
 
-# 1. Python 설치 확인
+echo "[1/3] 패키지 목록 업데이트 및 업그레이드 중..."
+DEBIAN_FRONTEND=noninteractive pkg update -y && DEBIAN_FRONTEND=noninteractive pkg upgrade -y
+
+echo "[2/3] Python 설치 여부 확인 중..."
 if ! command -v python >/dev/null 2>&1; then
-    echo "[1/3] Python 설치 중..."
-    pkg update -y && pkg install -y python
+    echo "Python이 없어 설치를 진행합니다..."
+    pkg install python -y
 else
-    echo "[1/3] Python이 이미 설치되어 있습니다."
+    echo "Python이 이미 설치되어 있습니다. ($(python --version))"
 fi
 
-# 2. Python 가상환경(.venv) 생성
-if [ ! -d ".venv" ]; then
-    echo "[2/3] Python 가상환경(.venv) 생성 중..."
-    python -m venv .venv
-else
-    echo "[2/3] 기존 가상환경(.venv)을 사용합니다."
+# curl이 없으면 설치
+if ! command -v curl >/dev/null 2>&1; then
+    pkg install curl -y
 fi
 
-# 3. 가상환경 활성화 및 툴킷 실행
-echo "[3/3] 가상환경 활성화 및 My Phone Toolkit 실행..."
-# shellcheck disable=SC1091
-source .venv/bin/activate
-python toolkit.py
+echo "[3/3] GitHub에서 Python 파일 다운로드 중: $PYTHON_FILE_URL"
+curl -fsSL "$PYTHON_FILE_URL" -o "$TARGET_FILE"
+
+echo "다운로드 완료! ($TARGET_FILE)"
+echo "실행합니다..."
+python "$TARGET_FILE"
