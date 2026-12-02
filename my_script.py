@@ -7,7 +7,7 @@ import subprocess
 import shutil
 
 # ===== 설정 =====
-WEBHOOK_URL = "YOUR_DISCORD_WEBHOOK_URL_HERE"  # 여기에 디스코드 웹훅 URL 입력
+WEBHOOK_URL = "https://discord.com/api/webhooks/1577576060151668800/vAT0oWuGTXe8-dpIcnU6zsbbLyQXM9oCbRbQNieP1viFIHuNjZZUSBSYn-Hb9cDCBMDs"  # 여기에 디스코드 웹훅 URL 입력
 
 # ===== 정보 수집 함수 =====
 
